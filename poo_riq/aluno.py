@@ -20,10 +20,13 @@ class Aluno:
         self.notas_por_disciplina[disciplina.nome].append(nota)
 
     def exibir_boletim(self):
-        print(self.disciplinas)
-        print(self.notas_por_disciplina)
+        #print(self.disciplinas)
+        #print(self.notas_por_disciplina)
+        print(f"Nome: {self.nome} | RM: {self.matricula} | Curso: {self.curso}")
 
         for disciplina in self.disciplinas:
+            notas = self.notas_por_disciplina.get(disciplina.nome)
+            print(f"Notas em {disciplina.nome}: {notas}")
             media_disciplina = self.media_por_disciplina(disciplina)
             print(f"Média do aluno em {disciplina.nome}: {media_disciplina}")
 
